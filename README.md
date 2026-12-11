@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ClearBox — Inbox Triage & Human Approval Console
 
-## Getting Started
+A clean, light-themed Next.js (TypeScript + Tailwind CSS) frontend & API bridge for the **Inbox Triage Automation** workflow.
 
-First, run the development server:
+## Features
+- **Inbox Triage & Human Approval Gate**: Lists incoming emails (`support@` / `hello@`), displays primary category (`billing`, `bug_report`, `sales_lead`, `partnership`, `spam_or_phishing`, `needs_human`), secondary tags, confidence score, and prompt-injection shields. Supports editing drafts, overriding routes, rejecting/holding, and safe bulk approval.
+- **Minimal Visual Analytics**: KPI summary cards + two visual charts (Emails by Primary Category & Human Gate Readiness).
+- **Sales Leads Module**: Approving any `sales_lead` email automatically saves the extracted lead into the built-in **Sales Leads** tab with stage management and CSV export.
+- **Built-in Platform Connections**: Configure **Slack (`#engineering`)** and **n8n Automation Engine** webhooks directly inside the dashboard without opening n8n.
+- **Accuracy & Safety**: Labelled test-set metrics, escalation thresholds, and least-privilege guarantees.
 
+## Quick Start
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open `http://localhost:3000`. It runs immediately in **Demo Mode** with realistic ClearBox sample emails.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Connecting to Your n8n Workflow
+1. Open the **Connections** tab in the dashboard.
+2. Switch from **Demo Mode** to **Live n8n Mode**.
+3. Enter your n8n webhook URLs:
+   - **Ingest Webhook (`GET`)**: Returns `{ "emails": [...] }` matching the `TriageEmail` schema.
+   - **Execute Webhook (`POST`)**: Receives `{ action, emailId, primaryCategory, externalWrite, toEmail, subject, draftContent, slackChannel, founderEmail, extractedLead }` with header `X-N8N-Secret` when a human clicks **Approve & Execute** or **Reject**.
+4. You can also push new triaged emails directly from n8n into the dashboard via `POST /api/triage`.
